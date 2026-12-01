@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-background: #f3f5f7;
+  --color-foreground: #142033;
+  --color-card: #ffffff;
+  --color-card-foreground: #142033;
+  --color-primary: #17324d;
+  --color-primary-foreground: #f7fafc;
+  --color-secondary: #e7eef3;
+  --color-secondary-foreground: #17324d;
+  --color-muted: #eef2f5;
+  --color-muted-foreground: #5d6d7e;
+  --color-accent: #e5f2f4;
+  --color-accent-foreground: #0e5563;
+  --color-border: #e1e7ee;
+  --color-input: #d5dee7;
+  --color-ring: #1f6f8b;
+  --color-destructive: #b42318;
+  --color-success: #067647;
+  --color-warning: #b54708;
+  --color-info: #175cd3;
+  --radius-lg: 0.875rem;
+  --radius-md: 0.625rem;
+  --radius-sm: 0.5rem;
+}
+
+@utility shadow-card {
+  box-shadow:
+    0 1px 2px rgb(20 32 51 / 0.04),
+    0 8px 24px rgb(20 32 51 / 0.04);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
